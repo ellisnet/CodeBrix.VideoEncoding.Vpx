@@ -1,0 +1,53 @@
+# ==============================================================================
+# vpx-native-tools/.gitignore
+# ==============================================================================
+#
+# LINE 1 OF THE RULES ("!*") IS LOAD-BEARING - DO NOT DELETE IT.
+#
+# The repository-root .gitignore is the standard Visual Studio / .NET one. It
+# ignores names that also occur inside the vendored libvpx and nasm source
+# trees and in this tooling, for example:
+#
+#     x86/               -> libvpx/vpx_dsp/x86, vp8/*/x86, vp9/*/x86, nasm/x86
+#     *.env              -> linux/pins.env
+#     [Bb]uild/  [Dd]ebug/  [Rr]elease/  [Oo]ut/  [Ll]og/ ...
+#
+# Without the "!*" below, such files would be silently left out of every
+# commit, and the vendored snapshot would no longer match its tarball in
+# upstream-downloads/. A nested .gitignore takes precedence over the ones above
+# it, so re-including everything here and then re-ignoring only what this
+# folder genuinely produces is the correct fix - and it keeps the root
+# .gitignore untouched.
+#
+# libvpx/.gitignore (upstream's own) lists only names that libvpx's own in-tree
+# build creates; no build here ever writes into libvpx/.
+#
+# Verify at any time with:
+#     git ls-files --others --ignored --exclude-standard vpx-native-tools/libvpx vpx-native-tools/nasm
+#         -> should print nothing
+# ==============================================================================
+
+# Re-include everything under this folder, overriding the root .gitignore.
+!*
+!*/
+
+# --- what this folder really does produce, and must not commit ---------------
+
+# Built native libraries, unstripped copies, smoke-test binaries, BUILD-INFO,
+# the host build for the managed tests and the host-built nasm
+# (output/host-tools). ONE tree, shared by every platform build, so all RIDs
+# land side by side.
+#
+# THE LEADING SLASH MATTERS: without it the pattern would match ANY directory
+# named "output" at any depth. The trailing /* (not a bare /output/) leaves the
+# directory visible so the README negation below can work.
+/output/*
+!/output/README.txt
+
+# Local scratch that the scripts may leave behind.
+*.tmp
+*.log
+build-scratch/
+
+# Finder droppings (the "!*" above overrides any inherited .DS_Store rule).
+.DS_Store

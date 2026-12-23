@@ -1,0 +1,103 @@
+================================================================================
+vpx-native-tools/libvpx and vpx-native-tools/nasm - VENDORED UPSTREAM SOURCE
+================================================================================
+
+WHAT THESE FOLDERS ARE
+--------------------------------------------------------------------------------
+Unmodified copies of two official upstream releases:
+
+  libvpx/  libvpx 1.17.0 - The WebM Project's VP8 and VP9 codec library. The ONLY
+           upstream source the shipped codebrix_vpx native library is built from.
+  nasm/    nasm 2.16.03 - the Netwide Assembler. A BUILD-TIME TOOL ONLY: it
+           assembles libvpx's x86-64 SIMD on the Linux x64 and Android x64
+           builds. It is never shipped, never linked, and its licence is not
+           part of LICENSE-Vpx.txt.
+
+No build step in this repository clones, downloads, or otherwise fetches either
+(or anything else) at build time. The tarballs are kept, byte for byte as
+downloaded, in upstream-downloads/, so the vendored trees can be verified again
+at any time with no network. This file lives BESIDE the trees, not inside them,
+so that both stay byte-identical to their tarballs.
+
+UPSTREAM IDENTITY - libvpx
+--------------------------------------------------------------------------------
+Project        : libvpx - The WebM Project VP8/VP9 codec SDK
+Project home   : https://chromium.googlesource.com/webm/libvpx
+Mirror         : https://github.com/webmproject/libvpx
+Version        : 1.17.0   (CHANGELOG: 2026-08-07 v1.17.0 "Yellowbilled Duck")
+Tag            : v1.17.0, tag object 82615ff0733cd4063838c352bc2e2ab225f37ade
+                 -> commit 6df3ec34557879fff673706f4a1d9fbd0f3a6f0e
+Tarball        : upstream-downloads/libvpx-1.17.0.tar.gz   (5670546 bytes; the
+                 GitHub mirror's archive of the tag)
+SHA-256        : 1020f184046187baa2985dbde38e0691f49c44088bca7a1842b0236c6081dc0a
+Vendored as    : libvpx/  (the tarball's libvpx-1.17.0/ folder, renamed)
+
+Checked on 2026-12-22, against a second source:
+  * The tag object and the commit are the same on the GitHub mirror and on
+    chromium.googlesource.com.
+  * The archive of the tag from chromium.googlesource.com unpacks to the same
+    tree: `diff -r` reports no difference.
+The project publishes no checksum or signature file for its tarballs.
+
+LICENSING OF libvpx - WHAT IS AND IS NOT BUILT
+--------------------------------------------------------------------------------
+libvpx is BSD-3-Clause (libvpx/LICENSE, "Copyright (c) 2010, The WebM Project
+authors") plus an additional patent grant (libvpx/PATENTS).
+
+Compiled into codebrix_vpx: exactly the files listed in
+generated/<flavour>/sources.txt (the VP8 and VP9 encoders and decoders, vpx/,
+vpx_dsp/, vpx_mem/, vpx_ports/, vpx_scale/, vpx_util/) and generated/<flavour>/
+vpx_config.c. No third_party source file is compiled. On the x86-64 RIDs the
+assembly files %include
+  third_party/x86inc     ISC (x264 project)
+whose licence is composed into LICENSE-Vpx.txt.
+
+Vendored but NEVER compiled and NEVER shipped (they are part of the release):
+  the command-line tools (vpxenc.c, vpxdec.c, tools/), examples/, test/,
+  third_party/googletest, third_party/libwebm, third_party/libyuv,
+  third_party/nalloc, and the post-processing filters.
+
+UPSTREAM IDENTITY - nasm (build tool only)
+--------------------------------------------------------------------------------
+Project        : NASM - the Netwide Assembler
+Upstream URL   : https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/
+Project home   : https://www.nasm.us/   (source: https://github.com/netwide-assembler/nasm)
+Version        : 2.16.03
+Tarball        : upstream-downloads/nasm-2.16.03.tar.xz   (1032388 bytes)
+SHA-256        : 1412a1c760bbd05db026b6c0d1657affd6631cd0a63cddb6f73cc6d4aa616148
+Vendored as    : nasm/  (the tarball's nasm-2.16.03/ folder, renamed)
+Licence        : BSD-2-Clause (nasm/LICENSE) - applies to the tool only; NOTHING
+                 of nasm is in the shipped binaries.
+
+It is the same tarball, byte for byte, that CodeBrix.VideoEncoding.Av1 vendors;
+that repository's av1-native-tools/UPSTREAM.txt records how it was verified
+against Debian's source package. nasm.us publishes no checksum file for it.
+
+How it is used : build-nasm.sh copies nasm/ to a scratch folder and runs its own
+                 ./configure + make there: inside the manylinux x86_64 container
+                 for linux-x64, and on the build host into output/host-tools/bin
+                 for android-x64, the host build and generate-config.sh. arm64
+                 and riscv64 assemble nothing. Windows and macOS x64 use the
+                 machine's own nasm.
+
+NOT MODIFIED
+--------------------------------------------------------------------------------
+No file in libvpx/ or nasm/ has been modified, renamed, reformatted, added or
+deleted, and none ever should be. If a build ever needs a change to either
+source, it goes in patches/*.patch and is applied by the build scripts to a
+scratch copy. There are no patches.
+
+Nothing in either tree is git-ignored: vpx-native-tools/.gitignore re-includes
+everything the repository-root .gitignore would otherwise hide. Check with:
+    git ls-files --others --ignored --exclude-standard vpx-native-tools/libvpx vpx-native-tools/nasm
+which must print nothing.
+
+VERIFYING THE SNAPSHOTS AGAINST THEIR TARBALLS (no network needed)
+--------------------------------------------------------------------------------
+    cd vpx-native-tools
+    sha256sum upstream-downloads/libvpx-1.17.0.tar.gz upstream-downloads/nasm-2.16.03.tar.xz
+    mkdir /tmp/vpx-verify /tmp/nasm-verify
+    tar -xzf upstream-downloads/libvpx-1.17.0.tar.gz -C /tmp/vpx-verify
+    tar -xJf upstream-downloads/nasm-2.16.03.tar.xz  -C /tmp/nasm-verify
+    diff -r /tmp/vpx-verify/libvpx-1.17.0 libvpx     # expect no output
+    diff -r /tmp/nasm-verify/nasm-2.16.03 nasm       # expect no output

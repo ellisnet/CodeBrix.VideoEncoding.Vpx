@@ -1,0 +1,22 @@
+# codebrix_vpx.exports - macOS ld -exported_symbols_list: EXACTLY the functions of codebrix_vpx.h
+# (Mach-O C symbols carry a leading underscore). Keep in sync with codebrix_vpx.h.
+_codebrix_vpx_api_version
+_codebrix_vpx_library_version
+_codebrix_vpx_encoder_create
+_codebrix_vpx_encoder_set_int32
+_codebrix_vpx_encoder_start
+_codebrix_vpx_encoder_encode
+_codebrix_vpx_encoder_flush
+_codebrix_vpx_encoder_pending_packets
+_codebrix_vpx_encoder_packet_info
+_codebrix_vpx_encoder_read_packet
+_codebrix_vpx_encoder_frames_submitted
+_codebrix_vpx_encoder_packets_produced
+_codebrix_vpx_encoder_last_error
+_codebrix_vpx_encoder_destroy
+_codebrix_vpx_decoder_create
+_codebrix_vpx_decoder_decode
+_codebrix_vpx_decoder_frame_info
+_codebrix_vpx_decoder_read_frame
+_codebrix_vpx_decoder_last_error
+_codebrix_vpx_decoder_destroy

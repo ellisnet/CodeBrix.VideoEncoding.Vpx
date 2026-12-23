@@ -1,0 +1,28 @@
+/* codebrix_vpx.map - ELF version script (Linux, Android): export EXACTLY the functions of codebrix_vpx.h.
+ * Belt and braces on top of -fvisibility=hidden. No version node name, so the symbols stay
+ * unversioned (DllImport resolves plain names). Keep in sync with codebrix_vpx.h. */
+{
+  global:
+    codebrix_vpx_api_version;
+    codebrix_vpx_library_version;
+    codebrix_vpx_encoder_create;
+    codebrix_vpx_encoder_set_int32;
+    codebrix_vpx_encoder_start;
+    codebrix_vpx_encoder_encode;
+    codebrix_vpx_encoder_flush;
+    codebrix_vpx_encoder_pending_packets;
+    codebrix_vpx_encoder_packet_info;
+    codebrix_vpx_encoder_read_packet;
+    codebrix_vpx_encoder_frames_submitted;
+    codebrix_vpx_encoder_packets_produced;
+    codebrix_vpx_encoder_last_error;
+    codebrix_vpx_encoder_destroy;
+    codebrix_vpx_decoder_create;
+    codebrix_vpx_decoder_decode;
+    codebrix_vpx_decoder_frame_info;
+    codebrix_vpx_decoder_read_frame;
+    codebrix_vpx_decoder_last_error;
+    codebrix_vpx_decoder_destroy;
+  local:
+    *;
+};
