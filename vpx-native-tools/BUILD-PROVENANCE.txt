@@ -168,15 +168,61 @@ android-x64
 
 win-x64
 --------------------------------------------------------------------------------
-  Status            : NOT YET BUILT
-  Script            : windows/build-win-x64.ps1
-  Machine           : x64 Windows + Visual Studio C++ + nasm
+  Status            : BUILT, gate passed, adopted
+  Built             : 2026-12-24 02:14:48 UTC
+  Built by          : vpx-native-tools/windows/build-win-x64.ps1, native (x64
+                      host)
+  Machine           : Windows 11 Pro 10.0.26300 (x64)
+  Compiler          : cl 19.52.37032 for x64 (MSVC toolset 14.52.37025), Visual
+                      Studio Professional 2026 18.13.2
+  SDK               : Windows SDK 10.0.26100.0
+  cmake             : cmake version 4.4.3 / Visual Studio 18 2026, -A x64
+  nasm              : NASM version 3.02 compiled on Jun 28 2026 - the machine's
+                      own; build tool only
+  Configuration     : generated/x86_64-msvc
+  libvpx objects    : 244 (= sources.txt + vpx_config.c); third_party: 0
+  Warnings          : shim + smoke test 0; total incl. libvpx 12 - 7 from libvpx
+                      (C4244, C4324) and 5 MSB8029, MSBuild's note that the build
+                      folder is under TEMP
+  PDB GUID          : 4EAC9783-19AC-46B4-8DD0-49C65BD4EFE5, age 1
+  Size              : 1823232 bytes
+  SHA256            : 414a1a7959d7ecc6ecc8864cef71f17ba4d1dec9606195aae5aed1becb4ed544
+  SHA256 PDB        : 509a0980acc75cc6f1a43e355671027e17a7195b112b489815cfa31c2f4a8efb
+  CRT               : static; no Visual C++ Redistributable needed
+  Dynamic deps      : KERNEL32.dll
+  Hardening         : GUARD_CF, DYNAMIC_BASE, NX_COMPAT (DllCharacteristics
+                      0x4160); security cookie; Guard Flags 10017500
+  Smoke test        : SMOKE TEST PASSED (1755 checks), on the build machine,
+                      against the adopted file
+  Managed tests     : 247 passed, 0 failed, 0 skipped, in Debug and in Release,
+                      on the build machine (.NET 10.0.16), against this file
 
 win-arm64
 --------------------------------------------------------------------------------
-  Status            : NOT YET BUILT
-  Script            : windows/build-win-arm64.ps1
-  Machine           : ARM64 Windows, or x64 Windows (cross, -AdoptCrossBuild)
+  Status            : BUILT, static checks passed, adopted
+  Built             : 2026-12-24 02:14:48 UTC
+  Built by          : vpx-native-tools/windows/build-win-arm64.ps1
+                      -AdoptCrossBuild, cross-compiled on x64 (-A ARM64)
+  Machine           : Windows 11 Pro 10.0.26300 (x64)
+  Compiler          : cl 19.52.37032 for ARM64 (MSVC toolset 14.52.37025), Visual
+                      Studio Professional 2026 18.13.2
+  SDK               : Windows SDK 10.0.26100.0
+  cmake             : cmake version 4.4.3 / Visual Studio 18 2026, -A ARM64
+  nasm              : not used (no x86 assembly on this architecture)
+  Configuration     : generated/arm64-msvc
+  libvpx objects    : 229 (= sources.txt + vpx_config.c); third_party: 0
+  Warnings          : shim + smoke test 0; total incl. libvpx 11 - 6 from libvpx
+                      (C4244, C4324) and 5 MSB8029, as for win-x64
+  PDB GUID          : 189DA664-4E87-440A-8C9E-B07E03626384, age 1
+  Size              : 1464832 bytes
+  SHA256            : 30d354086080980b619a8aa5151fe23133bba1a771f6d259d53b6f833b620081
+  SHA256 PDB        : 00fd8ffa695aaad48525439a9398e47024381a99d0af29fee228afeb5f54f439
+  CRT               : static; no Visual C++ Redistributable needed
+  Dynamic deps      : KERNEL32.dll
+  Hardening         : GUARD_CF, DYNAMIC_BASE, NX_COMPAT (DllCharacteristics
+                      0x4160); security cookie; Guard Flags 10017500
+  Static checks     : machine type, hardening, exact exports, dependencies,
+                      third_party, licence file
 
 osx-arm64
 --------------------------------------------------------------------------------

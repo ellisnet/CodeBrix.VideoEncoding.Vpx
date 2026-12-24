@@ -212,12 +212,13 @@ repository. No downloads, no git clones, no package installs at build time;
 containers run with networking disabled. libvpx/ and nasm/ are never modified.
 
 
-SECURITY RE-VENDOR CHECKLIST ============================ THIS PACKAGE DECODES
-UNTRUSTED DATA, and libvpx is VENDORED and statically linked into every native:
-no operating system update ever patches it. A libvpx security fix reaches users
-only when this repository re-vendors, rebuilds and republishes. libvpx's
-decoders and encoders have had serious memory-safety bugs, some of them
-exploited. Treat a decoder fix as urgent.
+SECURITY RE-VENDOR CHECKLIST
+============================
+THIS PACKAGE DECODES UNTRUSTED DATA, and libvpx is VENDORED and statically
+linked into every native: no operating system update ever patches it. A libvpx
+security fix reaches users only when this repository re-vendors, rebuilds and
+republishes. libvpx's decoders and encoders have had serious memory-safety bugs,
+some of them exploited. Treat a decoder fix as urgent.
 
 BEFORE EVERY PUBLISH, and whenever a browser announces an urgent codec fix,
 check whether libvpx has released anything newer than the vendored version
@@ -261,8 +262,9 @@ vpx-native-tools/patches/ (applied to the scratch copy by every script - see
 patches/README.txt), never into libvpx/ itself; steps 5 to 7 apply unchanged.
 
 
-MAPPING (Core -> native) ======================== Implemented in
-Internal/VpxRequestMapper.cs, Internal/VpxCodecOptions.cs and
+MAPPING (Core -> native)
+========================
+Implemented in Internal/VpxRequestMapper.cs, Internal/VpxCodecOptions.cs and
 Internal/VpxColorMapping.cs; every refusal happens there, before any native
 call. CodecOptions are applied to a copy of the options object first, so they
 win.
