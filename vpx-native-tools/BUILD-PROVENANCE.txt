@@ -180,12 +180,58 @@ win-arm64
 
 osx-arm64
 --------------------------------------------------------------------------------
-  Status            : NOT YET BUILT
-  Script            : macos/build-osx-arm64.sh
-  Machine           : Apple Silicon Mac
+  Status            : BUILT, gate passed, adopted
+  Built             : 2026-12-24 01:43:56 UTC
+  Built by          : vpx-native-tools/macos/build-osx-arm64.sh, native
+                      (Apple Silicon)
+  Machine           : macOS 27.3 (arm64)
+  Compiler          : Apple clang version 21.0.0 (clang-2100.5.3.3)
+  SDK               : macOS 27.3
+  cmake             : cmake version 4.5.1 / GNU Make 3.81
+  nasm              : not used (no x86 assembly on this architecture)
+  Configuration     : generated/arm64-gcc
+  libvpx objects    : 229 (= sources.txt + vpx_config.c); third_party: 0
+  Warnings          : shim + smoke test 0; total incl. libvpx 0
+  LC_UUID           : A1F47528-4BA5-3CC1-A324-64A0EC9A5220
+  Size              : 1666112 bytes
+  SHA256            : d0da96375eab4b88a85b894e5ac6937c630c4958294aded08690f46f47c4fb22
+  SHA256 unstripped : dc5519f7a68778399a0e9427907e715129b6df6d0a02a561884a1d00c30ca469
+  Minimum macOS     : 11.0
+  Install name      : @rpath/libcodebrix_vpx.dylib
+  Signature         : ad-hoc, applied after strip
+  Dynamic deps      : /usr/lib/libSystem.B.dylib
+  Hardening         : ___stack_chk_fail; fortified: ___memcpy_chk ___memset_chk
+                      (Mach-O has no RELRO / BIND_NOW)
+  Smoke test        : SMOKE TEST PASSED (1755 checks), on the build machine,
+                      against the stripped file
 
 osx-x64
 --------------------------------------------------------------------------------
-  Status            : NOT YET BUILT
-  Script            : macos/build-osx-x64.sh
-  Machine           : Intel Mac, or Apple Silicon + Rosetta 2; + nasm
+  Status            : BUILT, gate passed, adopted
+  Built             : 2026-12-24 01:43:56 UTC
+  Built by          : vpx-native-tools/macos/build-osx-x64.sh, cross-compiled
+                      on arm64 via CMAKE_OSX_ARCHITECTURES=x86_64
+  Machine           : macOS 27.3 (arm64), Rosetta 2
+  Compiler          : Apple clang version 21.0.0 (clang-2100.5.3.3)
+  SDK               : macOS 27.3
+  cmake             : cmake version 4.5.1 / GNU Make 3.81
+  nasm              : NASM version 3.02 compiled on Jun 29 2026 - the machine's
+                      own (Homebrew); build tool only
+  Configuration     : generated/x86_64-gcc
+  libvpx objects    : 243 (= sources.txt + vpx_config.c); third_party: 0
+  Warnings          : shim + smoke test 0; total incl. libvpx 34 - all of them
+                      ld's "no platform load command found ... assuming: macOS",
+                      for objects assembled by nasm; harmless, the minimum macOS
+                      below is checked in the finished file
+  LC_UUID           : 059C84CD-47D5-31F2-8354-BF1089435432
+  Size              : 2069920 bytes
+  SHA256            : 40ab2be7b30259a767f38a61ce8121a9dfcb73551d16e55ab2853b6b6c4c801c
+  SHA256 unstripped : fb23859ad8c5a3ed93836b7e6e31443437ffefa54c17afad01785ba4710ee4e3
+  Minimum macOS     : 10.14
+  Install name      : @rpath/libcodebrix_vpx.dylib
+  Signature         : ad-hoc, applied after strip
+  Dynamic deps      : /usr/lib/libSystem.B.dylib
+  Hardening         : ___stack_chk_fail; fortified: ___memcpy_chk ___memset_chk
+                      (Mach-O has no RELRO / BIND_NOW)
+  Smoke test        : SMOKE TEST PASSED (1755 checks), on the build machine
+                      under Rosetta 2, against the stripped file
